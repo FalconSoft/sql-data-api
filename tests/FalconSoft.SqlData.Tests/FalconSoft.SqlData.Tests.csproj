@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Not yet annotated for nullable reference types: annotations only, no flow analysis. Directory.Build.props enables it fully. -->
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+
+    <IsPackable>false</IsPackable>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\providers\FalconSoft.SqlData.ForPostgreSql\FalconSoft.SqlData.ForPostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\providers\FalconSoft.SqlData.ForSqlServer\FalconSoft.SqlData.ForSqlServer.csproj" />
+    <ProjectReference Include="..\..\src\core\FalconSoft.SqlData\FalconSoft.SqlData.csproj" />
+  </ItemGroup>
+
+</Project>

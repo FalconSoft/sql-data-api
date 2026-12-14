@@ -1,0 +1,23 @@
+<Project>
+
+  <!-- Shared by the engine, the providers, the service layer, the server and their tests.
+       The .NET client under clients/dotnet has its own Directory.Build.props and version. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <!-- One version for the server and its libraries. CI passes -p:Version=<tag>; a local build is "0.0.0-local". -->
+  <PropertyGroup>
+    <Version Condition="'$(Version)' == ''">0.0.0-local</Version>
+    <Authors>FalconSoft Ltd</Authors>
+    <Company>FalconSoft Ltd</Company>
+    <Product>SQL Data API</Product>
+    <Copyright>FalconSoft Ltd</Copyright>
+    <RepositoryUrl>https://github.com/FalconSoft/sql-data-api</RepositoryUrl>
+    <IncludeSourceRevisionInInformationalVersion>true</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+</Project>

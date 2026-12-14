@@ -1,0 +1,45 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+.pytest_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets: never commit these
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.Local.json
+secrets.json
+connections.json
+/data/
+*.pfx
+*.pem
+*.key
+
+# Examples link the in-repo client; their lock file is machine-specific
+examples/javascript/package-lock.json
