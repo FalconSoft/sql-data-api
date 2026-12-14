@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FalconSoft.SqlDataApi.Client/FalconSoft.SqlDataApi.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FalconSoft.SqlDataApi.Client.Tests/FalconSoft.SqlDataApi.Client.Tests.csproj" />
+    <Project Path="tests/FalconSoft.SqlDataApi.Client.Conformance/FalconSoft.SqlDataApi.Client.Conformance.csproj" />
+  </Folder>
+</Solution>
