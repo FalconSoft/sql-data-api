@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>FalconSoft.SqlDataApi.Client</PackageId>
+    <Description>.NET client of SQL Data API: unified database access for applications, developers and AI agents.</Description>
+    <PackageTags>sql;database;rest;api;sqlserver;postgresql</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/FalconSoft/sql-data-api</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="FalconSoft.SqlDataApi.Client.Tests" />
+  </ItemGroup>
+
+</Project>
