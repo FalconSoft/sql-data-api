@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>SQL Data API service layer: connections, API keys, access levels and the data / metadata operations. No transport: the HTTP server and the future MCP server both sit on top of it.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FalconSoft.SqlDataApi.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FalconSoft.SqlData\FalconSoft.SqlData.csproj" />
+    <ProjectReference Include="..\..\providers\FalconSoft.SqlData.ForPostgreSql\FalconSoft.SqlData.ForPostgreSql.csproj" />
+    <ProjectReference Include="..\..\providers\FalconSoft.SqlData.ForSqlServer\FalconSoft.SqlData.ForSqlServer.csproj" />
+    <ProjectReference Include="..\..\providers\FalconSoft.SqlData.ForSybaseAse\FalconSoft.SqlData.ForSybaseAse.csproj" />
+  </ItemGroup>
+
+</Project>

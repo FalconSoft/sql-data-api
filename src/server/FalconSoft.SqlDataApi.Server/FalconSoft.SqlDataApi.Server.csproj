@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <AssemblyName>sql-data-api</AssemblyName>
+    <RootNamespace>FalconSoft.SqlDataApi.Server</RootNamespace>
+    <Description>SQL Data API server: the HTTP transport on top of the FalconSoft.SqlDataApi service layer.</Description>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Lets `dotnet user-secrets` hold local connection strings and keys outside the repository. -->
+    <UserSecretsId>sql-data-api-server</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FalconSoft.SqlDataApi.Server.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\FalconSoft.SqlDataApi\FalconSoft.SqlDataApi.csproj" />
+  </ItemGroup>
+
+</Project>
