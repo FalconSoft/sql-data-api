@@ -1,0 +1,19 @@
+# The image is built from src/ only (see docker/Dockerfile).
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+.git/
+.github/
+clients/
+contracts/
+docs/
+examples/
+tests/
+**/.env
+**/.env.*
+!**/.env.example
+**/connections.json
+**/appsettings.*.local.json

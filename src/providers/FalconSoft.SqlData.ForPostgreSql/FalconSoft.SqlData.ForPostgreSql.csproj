@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Not yet annotated for nullable reference types: annotations only, no flow analysis. Directory.Build.props enables it fully. -->
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\FalconSoft.SqlData\FalconSoft.SqlData.csproj" />
+  </ItemGroup>
+
+</Project>

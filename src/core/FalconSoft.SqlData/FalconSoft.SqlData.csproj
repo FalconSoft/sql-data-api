@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Not yet annotated for nullable reference types: annotations only, no flow analysis. Directory.Build.props enables it fully. -->
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+
+</Project>

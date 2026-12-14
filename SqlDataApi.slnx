@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/core/">
+    <Project Path="src/core/FalconSoft.SqlData/FalconSoft.SqlData.csproj" />
+    <Project Path="src/core/FalconSoft.SqlDataApi/FalconSoft.SqlDataApi.csproj" />
+  </Folder>
+  <Folder Name="/src/providers/">
+    <Project Path="src/providers/FalconSoft.SqlData.ForPostgreSql/FalconSoft.SqlData.ForPostgreSql.csproj" />
+    <Project Path="src/providers/FalconSoft.SqlData.ForSqlServer/FalconSoft.SqlData.ForSqlServer.csproj" />
+    <Project Path="src/providers/FalconSoft.SqlData.ForSybaseAse/FalconSoft.SqlData.ForSybaseAse.csproj" />
+  </Folder>
+  <Folder Name="/src/server/">
+    <Project Path="src/server/FalconSoft.SqlDataApi.Server/FalconSoft.SqlDataApi.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FalconSoft.SqlData.Tests/FalconSoft.SqlData.Tests.csproj" />
+    <Project Path="tests/FalconSoft.SqlDataApi.Tests/FalconSoft.SqlDataApi.Tests.csproj" />
+    <Project Path="tests/FalconSoft.SqlDataApi.Server.Tests/FalconSoft.SqlDataApi.Server.Tests.csproj" />
+  </Folder>
+</Solution>
