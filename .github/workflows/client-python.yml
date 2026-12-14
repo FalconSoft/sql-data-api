@@ -1,0 +1,68 @@
+name: client-python
+
+# The PyPI package SqlDataApi. A tag python-vX.Y.Z publishes it.
+on:
+  push:
+    branches: [main]
+    tags: ['python-v*']
+    paths: ['clients/python/**', '.github/workflows/client-python.yml']
+  pull_request:
+    paths: ['clients/python/**', '.github/workflows/client-python.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: clients/python
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.9', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13'
+        with:
+          name: python-dist
+          path: clients/python/dist/
+
+  publish:
+    name: Publish to PyPI
+    if: startsWith(github.ref, 'refs/tags/python-v')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write   # PyPI trusted publishing: no token is stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install build packaging
+      - name: The tag is the version in pyproject.toml
+        run: |
+          python - "${GITHUB_REF_NAME#python-v}" <<'PY'
+          import sys, tomllib
+          from packaging.version import Version
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          if Version(version) != Version(sys.argv[1]):
+              sys.exit(f"tag {sys.argv[1]} is not version {version}")
+          PY
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: clients/python/dist/

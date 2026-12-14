@@ -1,0 +1,47 @@
+name: client-dotnet
+
+# The NuGet package FalconSoft.SqlDataApi.Client. A tag dotnet-vX.Y.Z publishes it.
+on:
+  push:
+    branches: [main]
+    tags: ['dotnet-v*']
+    paths: ['clients/dotnet/**', 'global.json', '.github/workflows/client-dotnet.yml']
+  pull_request:
+    paths: ['clients/dotnet/**', 'global.json', '.github/workflows/client-dotnet.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: clients/dotnet
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet build SqlDataApi.Client.slnx -c Release
+      - run: dotnet test tests/FalconSoft.SqlDataApi.Client.Tests -c Release --no-build
+      - run: dotnet pack src/FalconSoft.SqlDataApi.Client -c Release --no-build -o artifacts
+
+  publish:
+    name: Publish to NuGet
+    if: startsWith(github.ref, 'refs/tags/dotnet-v')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: nuget
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet pack src/FalconSoft.SqlDataApi.Client -c Release -o artifacts -p:Version="${GITHUB_REF_NAME#dotnet-v}"
+      - run: dotnet nuget push "artifacts/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}

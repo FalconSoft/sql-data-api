@@ -1,0 +1,70 @@
+name: client-javascript
+
+# The npm package sql-data-api. A tag javascript-vX.Y.Z publishes it.
+on:
+  push:
+    branches: [main]
+    tags: ['javascript-v*']
+    paths: ['clients/javascript/**', '.github/workflows/client-javascript.yml']
+  pull_request:
+    paths: ['clients/javascript/**', '.github/workflows/client-javascript.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: clients/javascript
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: clients/javascript/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Both entry points load in Node
+        run: |
+          node -e "if (typeof require('./').sqlDataApi !== 'function') process.exit(1)"
+          node --input-type=module -e "import('./dist/sql-data-api.esm.mjs').then(m => { if (typeof m.sqlDataApi !== 'function') process.exit(1) })"
+      - run: npm pack --dry-run
+
+  publish:
+    name: Publish to npm
+    if: startsWith(github.ref, 'refs/tags/javascript-v')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write   # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: The tag is the version in package.json
+        run: test "$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME#javascript-v}"
+      - run: npm ci
+      - run: npm run build
+      - name: Publish (pre-releases go to the "next" tag)
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            *-*-*) npm publish --provenance --access public --tag next ;;
+            *)     npm publish --provenance --access public ;;
+          esac
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

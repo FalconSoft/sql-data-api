@@ -1,0 +1,22 @@
+name: Set up the clients
+description: Installs the toolchains and dependencies the client conformance suites need.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v4
+      with:
+        global-json-file: global.json
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: clients/javascript/package-lock.json
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - run: npm ci
+      shell: bash
+      working-directory: clients/javascript
+    - run: python -m pip install -e ".[dev]"
+      shell: bash
+      working-directory: clients/python
