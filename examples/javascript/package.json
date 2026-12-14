@@ -1,0 +1,8 @@
+{
+  "name": "sql-data-api-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "sql-data-api": "file:../../clients/javascript"
+  }
+}
