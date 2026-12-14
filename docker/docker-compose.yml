@@ -1,0 +1,58 @@
+# A SQL Data API server with a demo PostgreSQL database behind it.
+#
+#   cp .env.example .env      # then fill in the two values
+#   docker compose up --build
+#
+# The API is then on http://localhost:8080 (bound to this machine only):
+#   curl -H "Authorization: Bearer $SQLDATAAPI_ADMIN_KEY" http://localhost:8080/api/v1/connections
+#
+# This file is a starting point, not a production deployment: see docs/docker.md.
+
+services:
+  sql-data-api:
+    image: ghcr.io/falconsoft/sql-data-api:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SqlDataApi__Connections__demo__Type: PostgreSql
+      SqlDataApi__Connections__demo__Description: Demo database
+      SqlDataApi__Connections__demo__Server: postgres
+      SqlDataApi__Connections__demo__Database: demo
+      SqlDataApi__Connections__demo__User: demo
+      SqlDataApi__Connections__demo__Password: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in docker/.env}
+      SqlDataApi__ApiKeys__0__Name: demo-admin
+      SqlDataApi__ApiKeys__0__Key: ${SQLDATAAPI_ADMIN_KEY:?Set SQLDATAAPI_ADMIN_KEY in docker/.env}
+      SqlDataApi__ApiKeys__0__DefaultAccess: Admin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in docker/.env}
+    volumes:
+      - demo-data:/var/lib/postgresql/data
+      - ./demo.sql:/docker-entrypoint-initdb.d/demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  demo-data:

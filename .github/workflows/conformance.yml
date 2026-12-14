@@ -1,0 +1,60 @@
+name: conformance
+
+# Every client against a real server and a real database: the scenario of contracts/README.md.
+# Runs when the server, a client or the contract changes.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'clients/**', 'contracts/**', '.github/workflows/conformance.yml']
+  pull_request:
+    paths: ['src/**', 'clients/**', 'contracts/**', '.github/workflows/conformance.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  postgres:
+    name: All clients on PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-${{ github.sha }}
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-clients
+      - shell: pwsh
+        run: >-
+          ./contracts/conformance/run.ps1 -Database postgres
+          -ConnectionString "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=ci-${{ github.sha }}"
+
+  sqlserver:
+    name: All clients on SQL Server
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: Ci-${{ github.sha }}
+        ports: ['1433:1433']
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Ci-${{ github.sha }} -Q 'select 1' -b"
+          --health-interval 10s --health-timeout 5s --health-retries 20 --health-start-period 20s
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-clients
+      - shell: pwsh
+        run: >-
+          ./contracts/conformance/run.ps1 -Database sqlserver
+          -ConnectionString "Server=localhost,1433;Database=tempdb;User ID=sa;Password=Ci-${{ github.sha }};TrustServerCertificate=True"
